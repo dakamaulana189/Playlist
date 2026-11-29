@@ -9,9 +9,9 @@ window.addEventListener('DOMContentLoaded', () => {
         minWidth: 200.00,
         scale: 1.00,
         scaleMobile: 1.00,
-        backgroundColor: 0x7192f, // Warna dasar merah tua gelap
-        color1: 0xff3366,          // Warna aksen burung pertama
-        color2: 0xff6688,          // Warna aksen burung kedua
+        backgroundColor: 0x7192f,
+        color1: 0xff3366,
+        color2: 0xff6688,
         birdSize: 1.20,
         wingSpan: 25.00,
         speedLimit: 4.00,
@@ -21,6 +21,7 @@ window.addEventListener('DOMContentLoaded', () => {
         quantity: 3.50
     });
 });
+
 const audio = document.getElementById('audio-player');
 const playPauseBtn = document.getElementById('play-pause-btn');
 const playIcon = document.getElementById('play-icon');
@@ -85,7 +86,6 @@ if ('mediaSession' in navigator) {
 
 // 1. Load file .lrc secara otomatis dari folder asset_lyrics
 async function loadLyrics() {
-
     try {
         const response = await window.fetch(currentSong.lrc);
         const lrcText = await response.text();
@@ -95,7 +95,6 @@ async function loadLyrics() {
         lyricsContainer.innerHTML = '<div class="lyric-line active">Gagal memuat lirik.</div>';
     }
 }
-
 
 // 2. Parser format .lrc standar [MM:SS.xxx]
 function parseLRC(text) {
@@ -143,7 +142,6 @@ function renderLyrics() {
 }
 
 // 4. Kontrol Play / Pause Audio
-// Kontrol Play / Pause untuk panel album dan panel lirik
 function togglePlayback() {
     if (audio.paused) {
         audio.play().catch(error => {
@@ -159,6 +157,7 @@ playPauseBtn.addEventListener('click', togglePlayback);
 document.querySelectorAll('[data-player-action="toggle"]').forEach(btn => {
     btn.addEventListener('click', togglePlayback);
 });
+
 // ==== Playback controls: shuffle, prev/next, repeat ====
 const readySongs = SONGS.filter(s => s.ready);
 const shuffleBtn = document.getElementById('shuffle-btn');
@@ -167,7 +166,7 @@ const nextBtn = document.getElementById('next-btn');
 const repeatBtn = document.getElementById('repeat-btn');
 
 let shuffleMode = localStorage.getItem('shuffleMode') === 'true';
-let repeatMode = localStorage.getItem('repeatMode') || 'off'; // 'off' | 'all' | 'one'
+let repeatMode = localStorage.getItem('repeatMode') || 'off';
 
 function updateControlIcons() {
     shuffleBtn.classList.toggle('active', shuffleMode);
@@ -183,6 +182,7 @@ function updateControlIcons() {
         btn.classList.toggle('repeat-one', repeatMode === 'one');
     });
 }
+
 updateControlIcons();
 
 shuffleBtn.addEventListener('click', () => {
@@ -196,6 +196,7 @@ repeatBtn.addEventListener('click', () => {
     localStorage.setItem('repeatMode', repeatMode);
     updateControlIcons();
 });
+
 // Shuffle dan repeat dari panel lirik
 document.querySelectorAll('[data-player-action="shuffle"]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -224,16 +225,19 @@ function getCurrentIndex() {
 
 function getRandomIndex(excludeIndex) {
     if (readySongs.length <= 1) return excludeIndex;
+
     let idx;
     do {
         idx = Math.floor(Math.random() * readySongs.length);
     } while (idx === excludeIndex);
+
     return idx;
 }
 
 function goToSong(index, autoplay) {
     const target = readySongs[index];
     if (!target) return;
+
     window.location.href = `/lirik.html?song=${target.id}${autoplay ? '&autoplay=1' : ''}`;
 }
 
@@ -260,7 +264,6 @@ function playNextTrack() {
 
     goToSong(targetIndex, !audio.paused);
 }
-
 // Tombol pada website
 prevBtn.addEventListener('click', playPreviousTrack);
 nextBtn.addEventListener('click', playNextTrack);
@@ -273,54 +276,40 @@ document.querySelectorAll('[data-player-action="prev"]').forEach(btn => {
 document.querySelectorAll('[data-player-action="next"]').forEach(btn => {
     btn.addEventListener('click', playNextTrack);
 });
+
 // =========================================
 // WINDOWS MEDIA KEYS / MEDIA SESSION API
 // =========================================
 
 if ('mediaSession' in navigator) {
-
     try {
-        navigator.mediaSession.setActionHandler(
-            'previoustrack',
-            () => {
-                playPreviousTrack();
-            }
-        );
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+            playPreviousTrack();
+        });
 
-        navigator.mediaSession.setActionHandler(
-            'nexttrack',
-            () => {
-                playNextTrack();
-            }
-        );
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+            playNextTrack();
+        });
 
-        navigator.mediaSession.setActionHandler(
-            'play',
-            () => {
-                audio.play().catch(console.error);
-            }
-        );
+        navigator.mediaSession.setActionHandler('play', () => {
+            audio.play().catch(console.error);
+        });
 
-        navigator.mediaSession.setActionHandler(
-            'pause',
-            () => {
-                audio.pause();
-            }
-        );
-
+        navigator.mediaSession.setActionHandler('pause', () => {
+            audio.pause();
+        });
     } catch (error) {
         console.warn('Media Session tidak sepenuhnya didukung:', error);
     }
 }
+
 // =========================================
 // SPACEBAR: PLAY / PAUSE
 // =========================================
 
 document.addEventListener('keydown', (event) => {
-    // Hanya tanggapi tombol Space
     if (event.code !== 'Space') return;
 
-    // Jangan mengganggu tombol saat user mengetik
     const target = event.target;
     const tagName = target.tagName.toLowerCase();
 
@@ -333,14 +322,13 @@ document.addEventListener('keydown', (event) => {
         return;
     }
 
-    // Cegah Space melakukan scroll halaman
     event.preventDefault();
 
-    // Cegah pengulangan saat tombol ditahan
     if (event.repeat) return;
 
     togglePlayback();
 });
+
 // Previous dan Next dari mini player lirik
 document.querySelectorAll('[data-player-action="prev"]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -366,17 +354,19 @@ audio.addEventListener('ended', () => {
     const isLastSong = idx === readySongs.length - 1;
 
     if (repeatMode === 'off' && !shuffleMode && isLastSong) {
-        // Playlist habis, berhenti di lagu terakhir
         playIcon.style.display = 'block';
         pauseIcon.style.display = 'none';
         return;
     }
 
-    const targetIndex = shuffleMode ? getRandomIndex(idx) : (idx + 1) % readySongs.length;
+    const targetIndex = shuffleMode
+        ? getRandomIndex(idx)
+        : (idx + 1) % readySongs.length;
+
     goToSong(targetIndex, true);
 });
 
-// Autoplay kalau halaman ini dibuka dari next/prev/lagu selesai/klik beranda
+// Autoplay kalau halaman dibuka dari next/prev/lagu selesai/klik beranda
 if (params.get('autoplay') === '1') {
     audio.addEventListener('loadedmetadata', () => {
         const playPromise = audio.play();
@@ -388,7 +378,6 @@ if (params.get('autoplay') === '1') {
                     pauseIcon.style.display = 'block';
                 })
                 .catch(() => {
-                    // Autoplay diblokir browser, biarin user klik manual
                     console.warn('Autoplay diblokir, tunggu interaksi user.');
                 });
         }
@@ -412,26 +401,42 @@ audio.addEventListener('loadedmetadata', () => {
     }
 });
 
-// 5. Sinkronisasi Real-time dengan Audio CurrentTime
-audio.addEventListener('timeupdate', () => {
-    const currentTime = audio.currentTime;
+// 5. Sinkronisasi real-time dengan audio dan kedua progress bar.
+let isSeeking = false;
 
-    if (audio.duration) {
-        const progressPercent = (currentTime / audio.duration) * 100;
+function updateProgressUI(seconds) {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
-        progressBar.style.width = `${progressPercent}%`;
-        currentTimeEl.textContent = formatTime(currentTime);
+    const safeTime = Math.max(0, Math.min(seconds, audio.duration));
+    const progressPercent = (safeTime / audio.duration) * 100;
 
-        if (lyricsProgressBar) {
-            lyricsProgressBar.style.width = `${progressPercent}%`;
-        }
+    progressBar.style.width = `${progressPercent}%`;
+    currentTimeEl.textContent = formatTime(safeTime);
+
+    [progressContainer, lyricsProgressContainer].filter(Boolean).forEach(container => {
+        container.setAttribute('aria-valuemax', String(Math.floor(audio.duration)));
+        container.setAttribute('aria-valuenow', String(Math.floor(safeTime)));
+        container.setAttribute('aria-valuetext', formatTime(safeTime));
+    });
+
+    if (lyricsProgressBar) {
+        lyricsProgressBar.style.width = `${progressPercent}%`;
     }
 
     if (lyricsCurrentTime) {
-        lyricsCurrentTime.textContent = formatTime(currentTime);
+        lyricsCurrentTime.textContent = formatTime(safeTime);
     }
+}
+
+audio.addEventListener('timeupdate', () => {
+    const currentTime = audio.currentTime;
+
+    // Saat drag, pertahankan preview di bawah pointer.
+    if (!isSeeking) updateProgressUI(currentTime);
+
     // Cari baris lirik aktif berdasarkan detik lagu
     let currentIndex = -1;
+
     for (let i = 0; i < lyricsData.length; i++) {
         if (currentTime >= lyricsData[i].time) {
             currentIndex = i;
@@ -454,7 +459,6 @@ function updateActiveLyricUI() {
 
     if (!scrollContainer || lyricLines.length === 0) return;
 
-    // Pulihkan highlight dan efek blur seperti kode asli
     lyricLines.forEach((line, index) => {
         const distance = Math.abs(index - activeLineIndex);
 
@@ -469,8 +473,6 @@ function updateActiveLyricUI() {
         }
     });
 
-    // Desktop: auto-scroll selalu aktif.
-    // HP: auto-scroll hanya ketika panel lirik dibuka.
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const isLyricsVisible = musicContainer.classList.contains('show-lyrics');
 
@@ -480,7 +482,6 @@ function updateActiveLyricUI() {
 
     if (!activeLine) return;
 
-    // Scroll hanya area lirik, bukan seluruh halaman
     const lineRect = activeLine.getBoundingClientRect();
     const containerRect = scrollContainer.getBoundingClientRect();
 
@@ -496,46 +497,140 @@ function updateActiveLyricUI() {
     });
 }
 
-
-
-// Klik pada progress bar untuk lompat durasi
-progressContainer.addEventListener('click', (e) => {
-    if (!audio.duration) return;
-
-    const rect = progressContainer.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-
-    audio.currentTime = percentage * audio.duration;
-});
-
+// Seek bersama untuk player album dan mini-player lirik.
 const timeTooltip = document.getElementById('time-tooltip');
+const seekableProgressBars = [
+    progressContainer,
+    lyricsProgressContainer
+].filter(Boolean);
 
-// Menampilkan tooltip waktu dinamis saat kursor digeser di atas progress bar
-progressContainer.addEventListener('mousemove', (e) => {
-    const rect = progressContainer.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const width = progressContainer.clientWidth;
+function getSeekTime(container, clientX) {
+    const rect = container.getBoundingClientRect();
 
-    let percentage = clickX / width;
-    percentage = Math.max(0, Math.min(1, percentage)); // Batasi antara 0 dan 1
+    if (!rect.width || !Number.isFinite(audio.duration) || audio.duration <= 0) {
+        return null;
+    }
 
-    const hoverTime = percentage * audio.duration;
+    const percentage = Math.max(
+        0,
+        Math.min(1, (clientX - rect.left) / rect.width)
+    );
 
-    // Set teks tooltip dan posisinya mengikuti kursor
-    timeTooltip.textContent = formatTime(hoverTime);
-    timeTooltip.style.left = `${clickX}px`;
+    return percentage * audio.duration;
+}
+
+function updateSeekPreview(container, clientX) {
+    const seekTime = getSeekTime(container, clientX);
+
+    if (seekTime === null) return;
+
+    updateProgressUI(seekTime);
+
+    if (container === progressContainer && timeTooltip) {
+        const rect = container.getBoundingClientRect();
+        const localX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+
+        timeTooltip.textContent = formatTime(seekTime);
+        timeTooltip.style.left = `${localX}px`;
+    }
+}
+seekableProgressBars.forEach(container => {
+    container.setAttribute('role', 'slider');
+    container.setAttribute('tabindex', '0');
+    container.setAttribute('aria-label', 'Posisi pemutaran');
+    container.setAttribute('aria-valuemin', '0');
+
+    container.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+        isSeeking = true;
+        container.classList.add('is-dragging');
+        container.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        updateSeekPreview(container, event.clientX);
+    });
+
+    container.addEventListener('pointermove', event => {
+        if (isSeeking && container.hasPointerCapture(event.pointerId)) {
+            event.preventDefault();
+            updateSeekPreview(container, event.clientX);
+        } else if (
+            container === progressContainer &&
+            event.pointerType === 'mouse' &&
+            timeTooltip
+        ) {
+            const hoverTime = getSeekTime(container, event.clientX);
+
+            if (hoverTime !== null) {
+                const rect = container.getBoundingClientRect();
+                const localX = Math.max(
+                    0,
+                    Math.min(rect.width, event.clientX - rect.left)
+                );
+
+                timeTooltip.textContent = formatTime(hoverTime);
+                timeTooltip.style.left = `${localX}px`;
+            }
+        }
+    });
+
+    const finishSeeking = event => {
+        if (!isSeeking || !container.hasPointerCapture(event.pointerId)) return;
+
+        const seekTime = getSeekTime(container, event.clientX);
+        if (seekTime !== null) audio.currentTime = seekTime;
+
+        isSeeking = false;
+        container.classList.remove('is-dragging');
+
+        if (container.hasPointerCapture(event.pointerId)) {
+            container.releasePointerCapture(event.pointerId);
+        }
+
+        updateProgressUI(audio.currentTime);
+
+        // Sembunyikan tooltip segera setelah drag selesai.
+        if (timeTooltip) {
+            timeTooltip.style.visibility = 'hidden';
+        }
+    };
+
+
+    container.addEventListener('pointerup', finishSeeking);
+    container.addEventListener('pointercancel', finishSeeking);
+
+    container.addEventListener('lostpointercapture', () => {
+        if (isSeeking) {
+            isSeeking = false;
+            container.classList.remove('is-dragging');
+            updateProgressUI(audio.currentTime);
+        }
+    });
+
+    // Aksesibilitas keyboard: panah, Home, dan End.
+    container.addEventListener('keydown', event => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+        let nextTime = audio.currentTime;
+
+        if (event.key === 'ArrowRight') nextTime += 5;
+        else if (event.key === 'ArrowLeft') nextTime -= 5;
+        else if (event.key === 'Home') nextTime = 0;
+        else if (event.key === 'End') nextTime = audio.duration;
+        else return;
+
+        event.preventDefault();
+        audio.currentTime = Math.max(0, Math.min(nextTime, audio.duration));
+    });
 });
-// Seek lagu melalui progress bar pada panel lirik
-if (lyricsProgressContainer) {
-    lyricsProgressContainer.addEventListener('click', (e) => {
-        if (!audio.duration) return;
 
-        const rect = lyricsProgressContainer.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-
-        audio.currentTime = percentage * audio.duration;
+// Tooltip tetap mengikuti pointer saat hover pada player utama.
+if (progressContainer) {
+    progressContainer.addEventListener('pointerleave', () => {
+        if (!isSeeking && timeTooltip) {
+            timeTooltip.style.visibility = 'hidden';
+        }
     });
 }
 
@@ -545,8 +640,6 @@ if (lyricsProgressContainer) {
 
 const musicContainer = document.querySelector('.music-container');
 const showLyricsBtn = document.getElementById('show-lyrics-btn');
-
-// ==== Navigasi Panel Album dan Lirik ====
 const backBtn = document.getElementById('back-to-player');
 
 if (showLyricsBtn) {
@@ -560,15 +653,6 @@ if (backBtn) {
         musicContainer.classList.remove('show-lyrics');
     });
 }
-
-
-// Kembali ke panel album
-if (backBtn) {
-    backBtn.addEventListener('click', () => {
-        musicContainer.classList.remove('show-lyrics');
-    });
-}
-
 
 // ==== Kontrol Volume ====
 const volumeBtn = document.getElementById('volume-btn');
@@ -587,6 +671,7 @@ function updateVolumeIcon() {
     volumeIcon.style.display = isMuted ? 'none' : 'block';
     muteIcon.style.display = isMuted ? 'block' : 'none';
 }
+
 updateVolumeIcon();
 
 volumeSlider.addEventListener('input', () => {
@@ -599,6 +684,7 @@ volumeSlider.addEventListener('input', () => {
     localStorage.setItem('playerVolume', audio.volume);
     updateVolumeIcon();
 });
+
 // Volume dari panel lirik
 if (lyricsVolumeSlider) {
     lyricsVolumeSlider.value = audio.volume * 100;
@@ -614,23 +700,28 @@ if (lyricsVolumeSlider) {
 
 // Klik ikon speaker: toggle mute/unmute cepat
 let lastVolumeBeforeMute = 1;
+
 volumeBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+
     if (audio.volume > 0) {
         lastVolumeBeforeMute = audio.volume;
         audio.volume = 0;
     } else {
         audio.volume = lastVolumeBeforeMute;
     }
+
     volumeSlider.value = audio.volume * 100;
+
     if (lyricsVolumeSlider) {
         lyricsVolumeSlider.value = audio.volume * 100;
     }
+
     localStorage.setItem('playerVolume', audio.volume);
     updateVolumeIcon();
 });
 
-// Dukungan tap di mobile (hover gak ada di touch device)
+// Dukungan tap di mobile
 volumeBtn.addEventListener('touchstart', (e) => {
     e.stopPropagation();
 }, { passive: true });
@@ -640,6 +731,7 @@ document.addEventListener('click', (e) => {
         volumeWrapper.classList.remove('open');
     }
 });
+
 // ==== Fullscreen ====
 const fullscreenBtn = document.getElementById('fullscreen-btn');
 const expandIcon = document.getElementById('expand-icon');
@@ -661,7 +753,8 @@ fullscreenBtn.addEventListener('click', () => {
     }
 });
 
-// Sinkronisasi ikon kalau user keluar fullscreen pakai Esc (bukan lewat tombol)
+// Sinkronisasi ikon kalau user keluar fullscreen pakai Esc
 document.addEventListener('fullscreenchange', updateFullscreenIcon);
+
 // Jalankan parser saat halaman dimuat
 loadLyrics();

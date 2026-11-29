@@ -143,6 +143,31 @@ body {
     opacity: 1;
 }
 
+/* Drag / scrub support for mouse, touch, and stylus. */
+.progress-bar-container {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.progress-bar-container.is-dragging {
+    cursor: grabbing;
+}
+
+.progress-bar-container.is-dragging .progress-thumb {
+    transform: translate(50%, -50%) scale(1.15);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.progress-bar-container.is-dragging .time-tooltip {
+    opacity: 1;
+}
+
+.progress-bar-container:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 6px;
+}
+
 .playback-controls {
     display: flex;
     align-items: center;
@@ -223,8 +248,6 @@ body {
     /* Tambahkan padding kiri */
     padding-right: 80px;
     /* Tambahkan padding kanan yang lebih besar untuk ruang glow */
-    box-sizing: border-box;
-    /* Pastikan padding dihitung dalam lebar total */
 }
 
 .right-column::-webkit-scrollbar {
@@ -339,7 +362,6 @@ body {
     transform: translateX(2px);
 }
 
-
 @media (max-width: 768px) {
     .music-container {
         position: relative;
@@ -429,7 +451,6 @@ body {
         opacity: 1;
         pointer-events: auto;
     }
-
 
 }
 
@@ -658,7 +679,6 @@ canvas {
 
 }
 
-
 /* =========================================
    LANDSCAPE MOBILE
 ========================================= */
@@ -682,161 +702,12 @@ canvas {
     }
 }
 
-/* =========================================
-   MINI PLAYER — FINAL MOBILE LAYOUT
-========================================= */
-
-/* Default: tidak tampil */
-body>.lyrics-player {
-    display: none !important;
-}
-
-@media screen and (max-width: 768px) {
-
-    /* Mini-player hanya muncul di panel lirik */
-    body>.music-container.show-lyrics~.lyrics-player {
-        display: flex !important;
-        position: fixed !important;
-
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        top: auto !important;
-
-        width: 100% !important;
-        max-width: none !important;
-        height: auto !important;
-        min-height: 0 !important;
-
-        margin: 0 !important;
-        padding: 14px 20px calc(18px + env(safe-area-inset-bottom)) !important;
-
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: center !important;
-        gap: 16px !important;
-
-        background: rgba(8, 15, 30, 0.94) !important;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        box-sizing: border-box !important;
-        z-index: 9999 !important;
-    }
-
-    /* Progress */
-    .lyrics-player-progress {
-        display: flex !important;
-        width: 100% !important;
-        align-items: center !important;
-        gap: 10px !important;
-
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.8);
-    }
-
-    .lyrics-player-progress .progress-bar-container {
-        flex: 1 !important;
-        width: auto !important;
-        min-width: 0 !important;
-        height: 5px !important;
-    }
-
-    .lyrics-player-progress .progress-bar {
-        height: 100%;
-    }
-
-    .lyrics-player-progress .progress-thumb {
-        width: 16px;
-        height: 16px;
-    }
-
-    /* Kontrol harus horizontal */
-    .lyrics-playback-controls {
-        display: flex !important;
-        width: 100% !important;
-
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: center !important;
-
-        gap: 30px !important;
-    }
-
-    .lyrics-playback-controls .control-btn {
-        display: flex !important;
-        flex: 0 0 auto !important;
-
-        width: 30px !important;
-        height: 30px !important;
-
-        align-items: center !important;
-        justify-content: center !important;
-
-        color: rgba(255, 255, 255, 0.85);
-    }
-
-    .lyrics-playback-controls .control-btn span {
-        white-space: nowrap;
-        font-size: 16px;
-    }
-
-    .lyrics-playback-controls .play-btn {
-        width: 46px !important;
-        height: 46px !important;
-        color: white !important;
-    }
-
-    .lyrics-playback-controls .play-btn svg {
-        width: 32px !important;
-        height: 32px !important;
-    }
-
-    /* Volume */
-    .lyrics-volume {
-        display: flex !important;
-        width: 100% !important;
-
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 12px !important;
-
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.8);
-    }
-
-    .lyrics-volume-slider {
-        display: block !important;
-        flex: 1 !important;
-        min-width: 0 !important;
-        width: auto !important;
-        accent-color: white;
-    }
-
-    /* Beri ruang agar lirik tidak tertutup mini-player */
-    .right-column {
-        padding-bottom: 190px !important;
-    }
-}
-
-/* Landscape */
-@media screen and (max-height: 500px) and (orientation: landscape) {
-    @media screen and (max-width: 768px) {
-        body>.music-container.show-lyrics~.lyrics-player {
-            padding: 8px 20px !important;
-            gap: 8px !important;
-        }
-
-        .lyrics-volume {
-            display: none !important;
-        }
-
-        .right-column {
-            padding-bottom: 120px !important;
-        }
-    }
-}
+/*
+   MINI PLAYER MOBILE
+   Aturan final berada di blok "MENYERUPAI PLAYER ALBUM" di bawah.
+   Blok mini-player sebelumnya dihapus karena seluruh selector dan
+   breakpoint-nya didefinisikan ulang oleh blok final tersebut.
+*/
 
 /* =========================================
    MINI PLAYER — MENYERUPAI PLAYER ALBUM
@@ -1100,6 +971,13 @@ body>.lyrics-player {
     }
 
     .back-btn {
+        display: none !important;
+    }
+}
+
+/* Hilangkan tooltip hover pada perangkat touchscreen */
+@media (hover: none) and (pointer: coarse) {
+    #time-tooltip {
         display: none !important;
     }
 }
