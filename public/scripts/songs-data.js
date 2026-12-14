@@ -261,6 +261,15 @@ const SONGS = [
         ready: true
     },
     {
+        id: 'jap',
+        title: 'J.A.P',
+        artist: 'Sheila On 7',
+        cover: '/icon_music/sheila on 7.svg',
+        audio: '/asset_music/jap.mp3',
+        lrc: '/asset_lyrics/JAP.lrc',
+        ready: true
+    },
+    {
         id: 'negoro-angin',
         title: 'Negoro Angin',
         artist: 'Denny Caknan',
@@ -269,6 +278,5 @@ const SONGS = [
         lrc: '/asset_lyrics/negoro angin.lrc',
         ready: true
     },
-
 
 ];
