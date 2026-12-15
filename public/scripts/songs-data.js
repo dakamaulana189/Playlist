@@ -270,6 +270,15 @@ const SONGS = [
         ready: true
     },
     {
+        id: 'memori-baik',
+        title: 'Memori Baik',
+        artist: 'Sheila On 7',
+        cover: '/icon_music/Memori Baik.jpg',
+        audio: '/asset_music/Memori Baik.mp3',
+        lrc: '/asset_lyrics/Memori Baik.lrc',
+        ready: true
+    },
+    {
         id: 'negoro-angin',
         title: 'Negoro Angin',
         artist: 'Denny Caknan',
