@@ -234,6 +234,15 @@ const SONGS = [
         ready: true
     },
     {
+        id: 'separuh-aku',
+        title: 'Separuh Aku',
+        artist: 'Noah',
+        cover: '/icon_music/separuh aku.jpg',
+        audio: '/asset_music/separuh aku.mp3',
+        lrc: '/asset_lyrics/separuh aku.lrc',
+        ready: true
+    },
+    {
         id: 'bila-kau-tak-disampingku',
         title: 'Bila Kau Tak Disampingku',
         artist: 'Sheila On 7',
