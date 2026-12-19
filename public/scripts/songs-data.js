@@ -234,21 +234,21 @@ const SONGS = [
         ready: true
     },
     {
-        id: 'separuh-aku',
-        title: 'Separuh Aku',
-        artist: 'Noah',
-        cover: '/icon_music/separuh aku.jpg',
-        audio: '/asset_music/separuh aku.mp3',
-        lrc: '/asset_lyrics/separuh aku.lrc',
-        ready: true
-    },
-    {
         id: 'bangun-cinta',
         title: 'Bangun Cinta',
         artist: '3 Composers',
         cover: '/icon_music/bangun cinta.jpg',
         audio: '/asset_music/bangun cinta.mp3',
         lrc: '/asset_lyrics/bangun cinta.lrc',
+        ready: true
+    },
+    {
+        id: 'separuh-aku',
+        title: 'Separuh Aku',
+        artist: 'Noah',
+        cover: '/icon_music/separuh aku.jpg',
+        audio: '/asset_music/separuh aku.mp3',
+        lrc: '/asset_lyrics/separuh aku.lrc',
         ready: true
     },
     {
