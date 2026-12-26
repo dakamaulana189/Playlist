@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
@@ -11,103 +11,119 @@
     <title>Playlist - By Dexy</title>
 
     <link rel="stylesheet" href="/styles/style.css">
-
-    <!-- Vanta.js & Three.js -->
-    <script type="module" src="/src/vanta-lirik.js"></script>
+    <link rel="stylesheet" href="/styles/navbar.css">
 </head>
 
-<body>
+<body class="player-page">
+
+    <!-- Background Artwork Dinamis (Fallback Charcoal & Silver) -->
+    <div class="player-backdrop" aria-hidden="true">
+        <img id="player-bg-artwork" class="player-backdrop-img" alt="" decoding="async">
+        <div class="player-backdrop-overlay"></div>
+    </div>
+
+    <!-- Header Unified Player -->
+    <header class="player-header">
+        <nav class="floating-navbar" aria-label="Navigasi utama">
+            <a href="/index.html" class="floating-nav-item" data-nav-page="beranda">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+                </svg>
+                <span>Beranda</span>
+            </a>
+            <a href="/favorit.html" class="floating-nav-item" data-nav-page="favorit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor"
+                        d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z" />
+                </svg>
+                <span>Favorit</span>
+            </a>
+        </nav>
+
+        <span class="player-header-label">Now Playing</span>
+
+        <div class="player-mode-tabs" role="tablist" aria-label="Mode tampilan pemutar">
+            <button id="back-to-player" class="mode-tab-btn is-active" type="button" role="tab" aria-selected="true">
+                Album
+            </button>
+            <button id="show-lyrics-btn" class="mode-tab-btn" type="button" role="tab" aria-selected="false">
+                Lirik
+            </button>
+        </div>
+    </header>
 
     <!-- =================================
-         MUSIC CONTAINER
+         UNIFIED PLAYER CONTAINER
     ================================== -->
     <div class="music-container">
 
-        <!-- PANEL ALBUM -->
+        <!-- MODE 1: NOW PLAYING -->
         <div class="left-column">
 
             <div class="album-art-container">
-                <!-- src akan diisi oleh script.js setelah lagu dipilih -->
-                <img id="album-cover" alt="">
+                <img id="album-cover" alt="" decoding="async">
             </div>
 
-            <div class="song-info">
-                <h1 class="song-title"></h1>
-                <p class="artist-name"></p>
+            <div class="song-info-row">
+                <div class="song-info">
+                    <h1 class="song-title"></h1>
+                    <p class="artist-name"></p>
+                </div>
+                <button id="favorite-btn" class="favorite-btn" type="button" aria-label="Sukai lagu"
+                    aria-pressed="false">
+                    <svg class="heart-outline" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M12.1,18.55L12,18.65L11.89,18.55C7.14,14.24 4,11.39 4,8.5C4,6.5 5.5,5 7.5,5C9.04,5 10.54,6 11.07,7.36H12.93C13.46,6 14.96,5 16.5,5C18.5,5 20,6.5 20,8.5C20,11.39 16.86,14.24 12.1,18.55M16.5,3C14.76,3 13.09,3.81 12,5.08C10.91,3.81 9.24,3 7.5,3C4.42,3 2,5.41 2,8.5C2,12.27 5.4,15.36 10.55,20.03L12,21.35L13.45,20.03C18.6,15.36 22,12.27 22,8.5C22,5.41 19.58,3 16.5,3Z" />
+                    </svg>
+                    <svg class="heart-filled" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+                        <path fill="currentColor"
+                            d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z" />
+                    </svg>
+                </button>
             </div>
 
-            <!-- Progress -->
-            <div class="player-controls">
-
-                <span id="current-time">0:00</span>
-
+            <!-- Progress / Seek Bar -->
+            <div class="player-progress-block">
                 <div class="progress-bar-container" id="progress-container">
                     <div class="progress-bar" id="progress-bar">
                         <div class="progress-thumb" id="progress-thumb"></div>
                     </div>
-
                     <div class="time-tooltip" id="time-tooltip">0:00</div>
                 </div>
-
-                <span id="duration">3:50</span>
-
+                <div class="player-time-row">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
             </div>
 
-            <!-- Kontrol Musik -->
+            <!-- Kontrol Playback Utama (Minimalis tanpa lingkaran besar) -->
             <div class="playback-controls">
+                <div class="playback-side-spacer" aria-hidden="true"></div>
 
-                <button id="fullscreen-btn" class="control-btn" aria-label="Layar Penuh">
-                    <svg id="expand-icon" viewBox="0 0 24 24">
-                        <path fill="currentColor"
-                            d="M7,14H5V19H10V17H7V14M5,10H7V7H10V5H5V10M17,17H14V19H19V14H17V17M14,5V7H17V10H19V5H14Z" />
-                    </svg>
-
-                    <svg id="collapse-icon" viewBox="0 0 24 24" style="display:none;">
-                        <path fill="currentColor"
-                            d="M5,16H8V19H10V14H5V16M8,8H5V10H10V5H8V8M14,19H16V16H19V14H14V19M16,8V5H14V10H19V8H16Z" />
-                    </svg>
-                </button>
-
-                <button id="shuffle-btn" class="control-btn" aria-label="Acak">
-                    <svg viewBox="0 0 24 24">
-                        <path fill="currentColor"
-                            d="M10.59,9.17L5.41,4L4,5.41L9.17,10.58L10.59,9.17M14.5,4L18.06,7.55L4,21.59L5.41,23L19.46,8.95L23,12.5V4H14.5M14.83,13.41L13.41,14.82L16.59,18L13.41,21.17L14.83,22.58L18,19.41L21.17,22.58L22.58,21.17L19.41,19.41L22.58,14.83L21.17,13.41L18,16.58L14.83,13.41Z" />
-                    </svg>
-                </button>
-
-                <button id="prev-btn" class="control-btn" aria-label="Sebelumnya">
+                <button id="prev-btn" class="control-btn skip-btn" type="button" aria-label="Sebelumnya">
                     <svg viewBox="0 0 24 24">
                         <path fill="currentColor" d="M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z" />
                     </svg>
                 </button>
 
-                <button id="play-pause-btn" class="control-btn play-btn" aria-label="Putar atau jeda">
+                <button id="play-pause-btn" class="control-btn play-btn" type="button" aria-label="Putar atau jeda">
                     <svg id="play-icon" viewBox="0 0 24 24">
-                        <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+                        <path fill="currentColor" d="M7,4.5V19.5L19.5,12L7,4.5Z" />
                     </svg>
 
                     <svg id="pause-icon" viewBox="0 0 24 24" style="display:none;">
-                        <path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                        <path fill="currentColor" d="M6,5H10V19H6V5M14,5H18V19H14V5Z" />
                     </svg>
                 </button>
 
-                <button id="next-btn" class="control-btn" aria-label="Selanjutnya">
+                <button id="next-btn" class="control-btn skip-btn" type="button" aria-label="Selanjutnya">
                     <svg viewBox="0 0 24 24">
                         <path fill="currentColor" d="M16,18H18V6H16M6,18L14.5,12L6,6V18Z" />
                     </svg>
                 </button>
 
-                <button id="repeat-btn" class="control-btn" aria-label="Ulangi">
-                    <svg viewBox="0 0 24 24">
-                        <path fill="currentColor"
-                            d="M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z" />
-                    </svg>
-                </button>
-
-                <!-- Volume -->
                 <div class="volume-wrapper">
-
-                    <button id="volume-btn" class="control-btn" aria-label="Volume">
+                    <button id="volume-btn" class="control-btn volume-ctrl-btn" type="button" aria-label="Volume">
                         <svg id="volume-icon" viewBox="0 0 24 24">
                             <path fill="currentColor"
                                 d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
@@ -122,48 +138,56 @@
                     <div class="volume-panel">
                         <input type="range" id="volume-slider" min="0" max="100" value="100">
                     </div>
-
                 </div>
-
             </div>
 
-            <!-- Tombol menuju lirik -->
-            <button id="show-lyrics-btn" class="show-lyrics-btn">
-                Lihat Lirik
-            </button>
+            <!-- Bottom Queue Bar -->
+            <div class="now-playing-queue-bar">
+                <div class="queue-bar-song">
+                    <img id="queue-mini-cover" class="queue-bar-cover" alt="" decoding="async">
+                    <div class="queue-bar-meta">
+                        <span class="queue-bar-label">Setelah ini</span>
+                        <span id="queue-status-text" class="queue-bar-status">-</span>
+                    </div>
+                </div>
+
+                <div class="queue-bar-actions">
+                    <button id="shuffle-btn" class="control-btn queue-ctrl-btn" type="button" aria-label="Acak"
+                        aria-pressed="false">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M10.59,9.17L5.41,4L4,5.41L9.17,10.58L10.59,9.17M14.5,4L18.06,7.55L4,21.59L5.41,23L19.46,8.95L23,12.5V4H14.5M14.83,13.41L13.41,14.82L16.59,18L13.41,21.17L14.83,22.58L18,19.41L21.17,22.58L22.58,21.17L19.41,19.41L22.58,14.83L21.17,13.41L18,16.58L14.83,13.41Z" />
+                        </svg>
+                    </button>
+
+                    <button id="repeat-btn" class="control-btn queue-ctrl-btn" type="button" aria-label="Ulangi antrean"
+                        aria-pressed="false">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
 
         </div>
-        <!-- END PANEL ALBUM / LEFT COLUMN -->
+        <!-- END MODE 1: NOW PLAYING -->
 
-
-        <!-- PANEL LIRIK -->
+        <!-- MODE 2: LYRICS -->
         <div class="right-column">
             <div class="lyrics-wrapper" id="lyrics-container"></div>
         </div>
-        <!-- END PANEL LIRIK -->
-
-
-        <!-- Tombol kembali ke album -->
-        <button id="back-to-player" class="back-btn" aria-label="Kembali ke album">
-            <span>Album</span>
-        </button>
+        <!-- END MODE 2: LYRICS -->
 
     </div>
-    <!-- END MUSIC CONTAINER -->
-
+    <!-- END UNIFIED PLAYER CONTAINER -->
 
     <!-- Audio tanpa sumber default; script.js mengatur src saat lagu dipilih -->
     <audio id="audio-player" preload="metadata"></audio>
 
-
-    <!-- =================================
-         MINI PLAYER
-         Satu elemen saja, di luar music-container
-    ================================== -->
+    <!-- Kontrol Playback pada Mode Lirik -->
     <div class="lyrics-player">
-
         <div class="lyrics-player-progress">
-
             <span id="lyrics-current-time">0:00</span>
 
             <div class="progress-bar-container" id="lyrics-progress-container">
@@ -173,20 +197,23 @@
             </div>
 
             <span id="lyrics-duration">0:00</span>
-
         </div>
 
         <div class="lyrics-playback-controls">
-
-            <button class="control-btn" data-player-action="shuffle" aria-label="Acak">
-                <span>⤨</span>
+            <button class="control-btn" data-player-action="shuffle" type="button" aria-label="Acak">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M10.59,9.17L5.41,4L4,5.41L9.17,10.58L10.59,9.17M14.5,4L18.06,7.55L4,21.59L5.41,23L19.46,8.95L23,12.5V4H14.5M14.83,13.41L13.41,14.82L16.59,18L13.41,21.17L14.83,22.58L18,19.41L21.17,22.58L22.58,21.17L19.41,19.41L22.58,14.83L21.17,13.41L18,16.58L14.83,13.41Z" />
+                </svg>
             </button>
 
-            <button class="control-btn" data-player-action="prev" aria-label="Sebelumnya">
-                <span>|◀</span>
+            <button class="control-btn" data-player-action="prev" type="button" aria-label="Sebelumnya">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z" />
+                </svg>
             </button>
 
-            <button class="control-btn play-btn" data-player-action="toggle" aria-label="Putar atau jeda">
+            <button class="control-btn play-btn" data-player-action="toggle" type="button" aria-label="Putar atau jeda">
                 <svg class="lyrics-play-icon" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" />
                 </svg>
@@ -196,38 +223,33 @@
                 </svg>
             </button>
 
-            <button class="control-btn" data-player-action="next" aria-label="Selanjutnya">
-                <span>▶|</span>
+            <button class="control-btn" data-player-action="next" type="button" aria-label="Selanjutnya">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M16,18H18V6H16M6,18L14.5,12L6,6V18Z" />
+                </svg>
             </button>
 
-            <button class="control-btn" data-player-action="repeat" aria-label="Ulangi">
-                <span>↻</span>
+            <button class="control-btn" data-player-action="repeat" type="button" aria-label="Ulangi">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z" />
+                </svg>
             </button>
-
         </div>
 
         <div class="lyrics-volume">
-
             <span>Volume</span>
-
             <input type="range" class="lyrics-volume-slider" min="0" max="100" value="100" aria-label="Atur volume">
-
         </div>
-
     </div>
-    <!-- END MINI PLAYER -->
 
-
-    <!-- Tombol kembali ke beranda -->
-    <a href="/index.html" class="home-btn" aria-label="Kembali ke beranda">
-        <span>Beranda</span>
-    </a>
-
-
-    <!-- JavaScript: dipanggil satu kali -->
+    <!-- JavaScript -->
+    <script src="/scripts/nav.js"></script>
     <script src="/scripts/songs-data.js"></script>
-    <script src="/scripts/script.js"></script>
-
+    <script type="module" src="/src/content-sync-bridge.js"></script>
+    <script type="module" src="/src/native-player-bridge.js"></script>
+    <script src="/scripts/player-engine.js"></script>
+    <script src="/scripts/spa-router.js"></script>
+    <script defer src="/scripts/script.js"></script>
 </body>
 
 </html>

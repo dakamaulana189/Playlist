@@ -1,0 +1,290 @@
+body.favorites-page {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, var(--bg-secondary, #2B2E32) 0%, var(--bg-main, #242629) 70%);
+    color: var(--text-primary, #C9CDD1);
+}
+
+.favorites-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: calc(18px + env(safe-area-inset-top, 0px))
+             calc(18px + env(safe-area-inset-right, 0px))
+             calc(32px + env(safe-area-inset-bottom, 0px))
+             calc(18px + env(safe-area-inset-left, 0px));
+}
+
+.favorites-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.favorites-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(52, 55, 59, 0.78);
+    border: 1px solid var(--border-subtle, #555B62);
+    color: var(--text-primary, #C9CDD1);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.14s ease;
+}
+
+.favorites-back-btn:active {
+    transform: scale(0.96);
+    background: var(--surface-elevated, #3B3F44);
+}
+
+.favorites-back-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.favorites-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--highlight, #D7DBDF);
+    line-height: 1.2;
+}
+
+.favorites-count {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-secondary, #92979D);
+}
+
+.favorites-notice {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-card, #34373B);
+    border: 1px solid var(--border-subtle, #555B62);
+    color: var(--highlight, #D7DBDF);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.favorites-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.favorites-actions[hidden],
+.favorites-empty[hidden],
+.favorites-notice[hidden] {
+    display: none !important;
+}
+
+.favorites-action-btn {
+    flex: 1;
+    max-width: 190px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle, #555B62);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+.favorites-action-btn:active {
+    transform: scale(0.96);
+}
+
+.favorites-action-btn.primary {
+    background: var(--highlight, #D7DBDF);
+    border-color: transparent;
+    color: var(--bird-dark, #191B1E);
+}
+
+.favorites-action-btn.secondary {
+    background: var(--surface-card, #34373B);
+    color: var(--text-primary, #C9CDD1);
+}
+
+.favorites-action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.favorite-song-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(52, 55, 59, 0.45);
+    border: 1px solid rgba(85, 91, 98, 0.35);
+    transition: background-color 0.2s ease;
+}
+
+.favorite-song-card:active {
+    background: rgba(59, 63, 68, 0.72);
+}
+
+.favorite-song-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.favorite-song-cover {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--surface-card, #34373B);
+    flex-shrink: 0;
+}
+
+.favorite-song-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.favorite-song-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary, #C9CDD1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.favorite-song-artist {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary, #92979D);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.favorite-remove-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(85, 91, 98, 0.5);
+    background: var(--surface-elevated, #3B3F44);
+    color: var(--highlight, #D7DBDF);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+.favorite-remove-btn:active {
+    transform: scale(0.9);
+}
+
+.favorite-remove-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.favorites-empty {
+    margin-top: 56px;
+    padding: 28px 20px;
+    border-radius: 18px;
+    background: rgba(43, 46, 50, 0.72);
+    border: 1px solid rgba(85, 91, 98, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.favorites-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface-card, #34373B);
+    border: 1px solid var(--border-subtle, #555B62);
+    color: var(--text-secondary, #92979D);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.favorites-empty-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.favorites-empty-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--highlight, #D7DBDF);
+}
+
+.favorites-empty-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary, #92979D);
+    max-width: 280px;
+}
+
+.favorites-explore-btn {
+    margin-top: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--highlight, #D7DBDF);
+    color: var(--bird-dark, #191B1E);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.favorites-page.has-mini-player .favorites-container {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 769px) {
+    .favorites-container {
+        padding: 40px 24px 48px;
+    }
+
+    .favorites-title {
+        font-size: 32px;
+    }
+}

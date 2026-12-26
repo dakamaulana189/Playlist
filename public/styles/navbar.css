@@ -1,0 +1,114 @@
+.floating-navbar {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    z-index: 120;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(43, 46, 50, 0.88);
+    border: 1px solid rgba(85, 91, 98, 0.68);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    flex-shrink: 0;
+    will-change: transform, opacity;
+    transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+}
+
+.floating-navbar.is-hidden {
+    transform: translateX(-50%) translateY(calc(-100% - 28px - env(safe-area-inset-top, 0px)));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--text-secondary, #92979D);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+
+.floating-nav-item svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.floating-nav-item:active {
+    transform: scale(0.95);
+}
+
+.floating-nav-item.is-active {
+    background: var(--highlight, #D7DBDF);
+    color: var(--bird-dark, #191B1E);
+}
+
+/* Ruang aman agar konten awal tidak tertutup fixed floating navbar */
+.beranda-header-nav,
+.favorites-top-bar {
+    height: 46px;
+    margin-bottom: 12px;
+    pointer-events: none;
+}
+
+.beranda-header-nav .floating-navbar,
+.favorites-top-bar .floating-navbar {
+    pointer-events: auto;
+}
+
+body.beranda-page .beranda-container {
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+}
+
+body.favorites-page .favorites-container {
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+}
+
+body.player-page .player-header {
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+    grid-template-columns: 1fr auto;
+}
+
+body.player-page .player-header .player-header-label {
+    justify-self: start;
+}
+
+body.player-page .player-header .player-mode-tabs {
+    justify-self: end;
+}
+
+@media (max-width: 768px) {
+    body.player-page .right-column {
+        padding-top: calc(116px + env(safe-area-inset-top, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-navbar {
+        transition: opacity 0.14s ease;
+    }
+
+    .floating-navbar.is-hidden {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .floating-nav-item {
+        transition: none;
+    }
+}
