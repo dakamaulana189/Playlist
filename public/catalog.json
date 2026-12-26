@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "songs-data.js",
-  "count": 30,
+  "count": 34,
   "songs": [
     {
       "id": "perfect",
@@ -238,6 +238,24 @@
       "ready": true
     },
     {
+      "id": "bangun-cinta",
+      "title": "Bangun Cinta",
+      "artist": "3 Composers",
+      "cover": "/icon_music/bangun cinta.jpg",
+      "audio": "/asset_music/bangun cinta.mp3",
+      "lrc": "/asset_lyrics/bangun cinta.lrc",
+      "ready": true
+    },
+    {
+      "id": "separuh-aku",
+      "title": "Separuh Aku",
+      "artist": "Noah",
+      "cover": "/icon_music/separuh aku.jpg",
+      "audio": "/asset_music/separuh aku.mp3",
+      "lrc": "/asset_lyrics/separuh aku.lrc",
+      "ready": true
+    },
+    {
       "id": "bila-kau-tak-disampingku",
       "title": "Bila Kau Tak Disampingku",
       "artist": "Sheila On 7",
@@ -262,6 +280,24 @@
       "cover": "/icon_music/sheila on 7.svg",
       "audio": "/asset_music/dan.mp3",
       "lrc": "/asset_lyrics/dan.lrc",
+      "ready": true
+    },
+    {
+      "id": "jap",
+      "title": "J.A.P",
+      "artist": "Sheila On 7",
+      "cover": "/icon_music/sheila on 7.svg",
+      "audio": "/asset_music/jap.mp3",
+      "lrc": "/asset_lyrics/JAP.lrc",
+      "ready": true
+    },
+    {
+      "id": "memori-baik",
+      "title": "Memori Baik",
+      "artist": "Sheila On 7",
+      "cover": "/icon_music/Memori Baik.jpg",
+      "audio": "/asset_music/Memori Baik.mp3",
+      "lrc": "/asset_lyrics/Memori Baik.lrc",
       "ready": true
     },
     {
