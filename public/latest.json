@@ -1,0 +1,13 @@
+{
+    "versionCode": 2,
+    "versionName": "1.1",
+    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.1/daxiee-1.1.apk",
+    "changelog": [
+        "Perbaikan: download YouTube gagal karena yt-dlp versi lama",
+        "Fitur baru: auto-update yt-dlp di background saat app dibuka",
+        "Dialog Update Downloader otomatis muncul kalau download gagal",
+        "Perbaikan: UI halaman Offline kembali rapi"
+    ],
+    "minSupportedVersion": 1,
+    "sha256": "4CA583EC6F80CC70F9685FCD62816E7FA1CDC016A8A51D0A6755C0EF1E9C894B"
+}
