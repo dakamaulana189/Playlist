@@ -1,12 +1,11 @@
 {
-    "versionCode": 3,
-    "versionName": "1.2",
-    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.2/daxiee-v1.2.apk",
+    "versionCode": 4,
+    "versionName": "1.3",
+    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.3/daxiee-v1.3.apk",
     "changelog": [
-        "Perbaikan: APK update yang sudah diunduh tidak diunduh ulang",
-        "Perbaikan: membersihkan sisa file sementara unduhan update",
-        "Perbaikan: dialog install bisa dilanjutkan setelah layar terkunci"
+        "APK update otomatis dihapus dari cache setelah selesai diinstall",
+        "Ukuran aplikasi tidak lagi membengkak setelah update"
     ],
     "minSupportedVersion": 1,
-    "sha256": "FCDE98ED07E7D272678D308481997B91AFE73C90AACC02BDDBF5C5762920329E"
+    "sha256": "6A1CA24EE7949ADA5019D2365D62695FFA627C402C746B57F2E51EAD4B98FDED"
 }
