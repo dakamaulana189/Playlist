@@ -1,10 +1,10 @@
 {
-    "versionCode": 6,
-    "versionName": "1.5",
-    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.4/daxiee-v1.4.apk",
+    "versionCode": 7,
+    "versionName": "1.6",
+    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.6/daxiee-v1.6.apk",
     "changelog": [
         "Perbaikan UI Playlist dan sistem update"
     ],
     "minSupportedVersion": 1,
-    "sha256": "BE6281A557DF518C76ACB12653F660B2482BEF7367A58E39447E034419EBEF47"
+    "sha256": "A14216A1A0789EC6E2950ED4B8EF6F1963B8F567377892589AD60B048ADBDB92"
 }
