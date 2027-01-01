@@ -1,15 +1,10 @@
 {
-    "versionCode": 5,
-    "versionName": "1.4",
+    "versionCode": 6,
+    "versionName": "1.5",
     "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.4/daxiee-v1.4.apk",
     "changelog": [
-        "Fitur baru: Playlist — buat, ganti nama, dan hapus playlist sesuka kamu",
-        "Tambah lagu ke playlist langsung dari Your Songs, Favorit, Offline, Search, dan Now Playing",
-        "Atur urutan lagu di dalam playlist dengan geser (drag) — cukup tahan ikon ≡ di kanan",
-        "Putar playlist dengan Play All atau Shuffle, campuran lagu Catalog, Local, dan YouTube",
-        "Tombol + di Now Playing untuk cepat menambah lagu ke playlist",
-        "Tampilan \"Sudah Tersimpan\" lebih ringkas — judul lagu jadi lebih lega"
+        "Perbaikan UI Playlist dan sistem update"
     ],
     "minSupportedVersion": 1,
-    "sha256": "900196AA807C7F42C665934FD254C891541C5F808977CF681C5CBEA37236BD89"
+    "sha256": "BE6281A557DF518C76ACB12653F660B2482BEF7367A58E39447E034419EBEF47"
 }
