@@ -1,10 +1,12 @@
 {
-    "versionCode": 7,
-    "versionName": "1.6",
-    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.6/daxiee-v1.6.apk",
+    "versionCode": 8,
+    "versionName": "1.7",
+    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.7/daxiee-v1.7.apk",
     "changelog": [
-        "Perbaikan UI Playlist dan sistem update"
+        "Aplikasi jauh lebih ringan — dari 177 MB jadi 26 MB",
+        "Update aplikasi lebih cepat, hemat kuota",
+        "Tidak ada perubahan fitur — semua fitur sebelumnya tetap berfungsi"
     ],
     "minSupportedVersion": 1,
-    "sha256": "0A07A49B0B4AB07F512974D5A9386342841EBEE79191C8B3588D88CDBF923570"
+    "sha256": "3FEDFC0720C41D48800005D901B875A0B87580BCEFC07DDFE6756E66769F14DD"
 }
