@@ -1,12 +1,13 @@
 {
-    "versionCode": 8,
-    "versionName": "1.7",
-    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.7/daxiee-v1.7.apk",
+    "versionCode": 9,
+    "versionName": "1.8",
+    "apkUrl": "https://github.com/dakamaulana189/daxiee-releases/releases/download/v1.8/daxiee-v1.8.apk",
     "changelog": [
-        "Aplikasi jauh lebih ringan — dari 177 MB jadi 26 MB",
-        "Update aplikasi lebih cepat, hemat kuota",
-        "Tidak ada perubahan fitur — semua fitur sebelumnya tetap berfungsi"
+        "Tampilan baru: Liquid Glass — kartu, navbar, dan dialog lebih elegan",
+        "Transisi antar halaman kini halus — tidak lagi terasa 'jeduk'",
+        "Splash screen beranimasi + ikon aplikasi baru saat buka Daxiee",
+        "Navbar, gear, dan mini-player tetap melayang saat pindah halaman"
     ],
     "minSupportedVersion": 1,
-    "sha256": "3FEDFC0720C41D48800005D901B875A0B87580BCEFC07DDFE6756E66769F14DD"
+    "sha256": "20C2404B77D4AC066353166C77E5165422D8896AF6C5DD3D839EBA24CC126EDA"
 }
